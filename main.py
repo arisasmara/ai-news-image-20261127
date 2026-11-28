@@ -6,12 +6,15 @@ $MAKEFUN_OUTPUT_DIR/entry.png. Standard library only.
 """
 import os
 import shutil
+from pathlib import Path
 
 
 def main():
+    bot_dir = os.environ.get("MAKEFUN_BOT_DIR")
+    src_dir = Path(bot_dir) if bot_dir else Path(__file__).resolve().parent
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
     os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile("entry.png", os.path.join(out_dir, "entry.png"))
+    shutil.copyfile(src_dir / "entry.png", os.path.join(out_dir, "entry.png"))
 
 
 if __name__ == "__main__":
